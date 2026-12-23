@@ -10,7 +10,6 @@ Internal dev tooling for a CORElet-based microservices platform. These are perso
 | `core-sync-projects/core-sync-projects.sh` | Batch-sync all CORElet repos to their remote default branch |
 | `core-mcp/core_mcp.py` | Read-only MCP server that gives Claude Code ambient knowledge of the workspace |
 | `core-mcp/install.sh` | Installs the MCP Python package and registers `core-mcp` with Claude Code |
-| `core-dev-hub/index.html` | Local browser dashboard (CORE Dev Hub) with tabbed views; tab logic lives in `core-dev-hub/tabs/` |
 
 ## Key lists to keep in sync
 

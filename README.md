@@ -9,7 +9,6 @@ Local dev tooling for CORElet-based projects.
 | `core-local-deploy` | Start (or tear down) a single CORElet project locally |
 | `core-sync-projects` | Fetch, reset to main, and prune all CORElet projects at once |
 | `core-mcp` | Read-only MCP server giving Claude Code ambient knowledge of the workspace |
-| `core-dev-hub` | Local browser dashboard with tabbed views (GitHub PRs, Dependabot, and more) |
 
 ---
 
@@ -218,28 +217,3 @@ Read-only MCP server that gives Claude Code ambient knowledge of the CORE worksp
 ```
 
 ---
-
-## core-dev-hub
-
-A local, no-build browser dashboard for day-to-day CORE development. Open `core-dev-hub/index.html` directly in any browser.
-
-A Windows Desktop shortcut is provided for quick access from outside WSL.
-
-### Tabs
-
-| Tab | What it shows |
-|---|---|
-| GitHub PRs | PRs awaiting your review, your open PRs, and Dependabot dependency bumps across all CORE repos |
-
-### Adding a new tab
-
-1. Create `core-dev-hub/tabs/<tab-name>.js` with your data-fetching and rendering logic.
-2. Call `registerTab('<tab-name>', yourLoaderFn)` at the bottom of the file.
-3. Add a `<button class="tab">` to the `<nav class="tab-bar">` in `index.html`.
-4. Add a `<div id="tab-<tab-name>" class="tab-panel">` with a grid or content wrapper in `index.html`.
-
-The shared utilities available to all tab scripts are: `gh()`, `ageLabel()`, `labelChip()`, `checkDot()`, `loadingCard()`, `errorCard()`, `token()`.
-
-### GitHub token
-
-The token is stored in `localStorage` under the key `gh_token`. Enter it once via the 🔑 button; it persists across browser sessions and is never committed to source.
