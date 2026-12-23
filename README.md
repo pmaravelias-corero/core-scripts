@@ -7,7 +7,6 @@ Local dev tooling for CORElet-based projects.
 | Tool | Purpose |
 |---|---|
 | `core-local-deploy` | Start (or tear down) a single CORElet project locally |
-| `core-sync-projects` | Fetch, reset to main, and prune all CORElet projects at once |
 | `core-mcp` | Read-only MCP server giving Claude Code ambient knowledge of the workspace |
 
 ---
@@ -16,16 +15,14 @@ Local dev tooling for CORElet-based projects.
 
 ### Shell scripts
 
-Both scripts are designed to live in `~/Projects/core-scripts/` and be symlinked into your `$PATH`.
+The script is designed to live in `~/Projects/core-scripts/` and be symlinked into your `$PATH`.
 
 ```bash
 # Make executable (already set, but just in case)
 chmod +x ~/Projects/core-scripts/core-local-deploy/core-local-deploy.sh
-chmod +x ~/Projects/core-scripts/core-sync-projects/core-sync-projects.sh
 
 # Symlink into PATH
 sudo ln -s ~/Projects/core-scripts/core-local-deploy/core-local-deploy.sh /usr/local/bin/core-local-deploy
-sudo ln -s ~/Projects/core-scripts/core-sync-projects/core-sync-projects.sh /usr/local/bin/core-sync-projects
 ```
 
 ### Shell completion for `core-local-deploy`
@@ -134,54 +131,6 @@ CORELETS=(
   corelet-ztac
   corelet-auth-mgmt
   corelet-tenant-provisioning
-  corelet-your-new-one   # add here
-)
-```
-
----
-
-## core-sync-projects
-
-Reset all CORElet projects to the tip of their default remote branch and clean up stale refs and merged branches. Useful after a sprint or before starting new work.
-
-### Usage
-
-```bash
-core-sync-projects
-```
-
-You can override the projects root directory with an environment variable:
-
-```bash
-PROJECTS_DIR=/some/other/path core-sync-projects
-```
-
-### What it does
-
-For each project in the list:
-
-1. Checks the directory and git repo exist
-2. Detects uncommitted changes and prompts: **Continue**, **Stash & Re-apply**, or **Abort**
-3. Fetches from origin (`git fetch --prune`)
-4. Checks out the default branch and resets hard to `origin/<branch>`
-5. Prunes stale remote-tracking refs
-6. Deletes local branches fully merged into HEAD (skips `main`, `master`, `develop`, `dev`)
-
-Prints a summary of OK / Skipped / Failed projects at the end.
-
-### Adding a new project
-
-Add the repo directory name to the `PROJECTS` array near the top of `core-sync-projects/core-sync-projects.sh`:
-
-```bash
-PROJECTS=(
-  corelet-shell
-  corelet-ta
-  corelet-ztac
-  corelet-auth-mgmt
-  corelet-ipintel-plus
-  corelet-common
-  corelet-chassis
   corelet-your-new-one   # add here
 )
 ```

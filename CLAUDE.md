@@ -7,18 +7,14 @@ Internal dev tooling for a CORElet-based microservices platform. These are perso
 | Path | Purpose |
 |---|---|
 | `core-local-deploy/core-local-deploy.sh` | Start or tear down one CORElet project locally |
-| `core-sync-projects/core-sync-projects.sh` | Batch-sync all CORElet repos to their remote default branch |
 | `core-mcp/core_mcp.py` | Read-only MCP server that gives Claude Code ambient knowledge of the workspace |
 | `core-mcp/install.sh` | Installs the MCP Python package and registers `core-mcp` with Claude Code |
 
 ## Key lists to keep in sync
 
-Both shell scripts contain a hardcoded list that must be updated when a new CORElet is added:
+The shell script contains a hardcoded list that must be updated when a new CORElet is added:
 
 - `CORELETS` in `core-local-deploy/core-local-deploy.sh` — drives shell tab-completion only; does not affect runtime behaviour
-- `PROJECTS` in `core-sync-projects/core-sync-projects.sh` — determines which repos are synced
-
-These two lists are intentionally independent: not every project in `PROJECTS` needs a full local-deploy setup, and vice versa.
 
 ## Assumed directory layout
 
@@ -61,13 +57,12 @@ If none match, the service is skipped with a warning. The fix is to add a `start
 
 ## Script conventions
 
-- Both scripts use `set -euo pipefail`
+- The script uses `set -euo pipefail`
 - `core-local-deploy` doubles as a shell completion source; the early `return 0` guard at the top is intentional and must be preserved
-- `core-sync-projects` reads from `/dev/tty` directly for the dirty-branch prompt so it works correctly inside subshells and pipelines
 - Dev server processes run in the background; logs go to `/tmp/core-local-deploy/`. If a supported terminal emulator is detected, each service opens in its own window instead.
 
 ## What not to change
 
 - Do not add inter-script dependencies or shared libraries; these scripts are meant to be independently usable
-- Do not replace the hardcoded `CORELETS`/`PROJECTS` lists with dynamic discovery; the explicit list is intentional for control over what gets touched
+- Do not replace the hardcoded `CORELETS` list with dynamic discovery; the explicit list is intentional for control over what gets touched
 - The terminal emulator detection order in `open_term()` is preference-ordered; do not reorder without reason
