@@ -36,14 +36,27 @@ These two lists are intentionally independent: not every project in `PROJECTS` n
 
 `core-local-deploy` builds all paths from this layout. If the structure differs for a specific corelet, the script will fail early with a clear error.
 
+## Sidecars (`--sidecar`)
+
+Pass one or more `--sidecar '<image-dir-name> [KEY=VALUE ...]'` arguments to start services from other corelets alongside the main one. Nothing is committed to any repo — sidecars are purely a personal run-time concern.
+
+```bash
+core-local-deploy corelet-tenant-provisioning \
+  --sidecar 'corelet-auth-mgmt-ui PORT=3003' \
+  --sidecar 'corelet-auth-mgmt-api CORELET_AUDIT_ENABLED=false'
+```
+
+The script derives `~/Projects/<corelet-name>` by stripping the last `-<suffix>` from the image name, uses that corelet's own `.env.local.docker`, and detects the run command by the same rules as extra services. `KEY=VALUE` pairs are prepended to the run command as inline env overrides. Sidecars are killed alongside the main services on `--teardown`.
+
 ## Extra services auto-detection
 
 When `core-local-deploy` finds additional directories under `images/` (beyond `-ui` and `-api`), it starts them using the first matching rule:
 
 1. `package.json` present -> `npm run dev`
 2. `mvnw` present -> `./mvnw clean mn:run`
-3. `Makefile` present -> `make run`
-4. `start.sh` present -> `bash start.sh`
+3. `go.mod` present -> `go build` to `/tmp/core-local-deploy/bin/<service>`, then run it with `PORT=$GO_SERVICE_PORT` (default `9080`) and `MANAGEMENT_PORT=PORT+1`; `--teardown` and `--restart-dev` stop it by that binary path
+4. `Makefile` present -> `make run`
+5. `start.sh` present -> `bash start.sh`
 
 If none match, the service is skipped with a warning. The fix is to add a `start.sh` to that service directory.
 

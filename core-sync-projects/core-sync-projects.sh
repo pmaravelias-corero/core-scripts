@@ -20,6 +20,7 @@ PROJECTS=(
   corelet-tenant-provisioning
   corelet-user-settings
   corelet-audit-log-viewer
+  corelet-docs
   tenant-provisioning-service
   audit-log-service
   swis-ipintel
